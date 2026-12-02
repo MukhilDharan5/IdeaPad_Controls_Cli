@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ideapadcontrolcenter.IdeapadControlCenter</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Singularity Control Center</name>
+  <summary>Manage hardware settings on a Lenovo IdeaPad laptop</summary>
+  <description>
+    <p>Work in progress (WIP). This application works only on Lenovo laptops and has been tested only on the Lenovo IdeaPad Gaming 3 15ACH6 (82K2). Compatibility with other Lenovo models is unverified.</p>
+    <p>A native GTK4 and Libadwaita utility for the Lenovo IdeaPad Gaming 3 15ACH6. Monitor battery health, CPU temperatures and passive graphics telemetry, and select supported system power profiles.</p>
+    <p>Authenticate once at startup to enable Fn Lock, charging modes and CPU boost through a narrowly scoped administrator helper. Optional power source rules integrate with Fedora power services and GNOME or KDE Wayland display configuration.</p>
+  </description>
+  <launchable type="desktop-id">io.github.ideapadcontrolcenter.IdeapadControlCenter.desktop</launchable>
+  <developer id="io.github.ideapadcontrolcenter"><name>Singularity Control Center contributors</name></developer>
+  <content_rating type="oars-1.1"/>
+  <supports><control>pointing</control><control>keyboard</control><control>touch</control></supports>
+  <requires><display_length compare="ge">360</display_length></requires>
+  <releases><release version="0.1.0" date="2026-10-12"><description><p>Initial native application with capability discovery, passive monitoring and supported hardware controls.</p></description></release></releases>
+</component>

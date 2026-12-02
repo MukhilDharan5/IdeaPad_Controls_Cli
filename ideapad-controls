@@ -1,0 +1,4 @@
+#!/usr/bin/python3
+from ideapad_control_center.terminal import main
+
+raise SystemExit(main())

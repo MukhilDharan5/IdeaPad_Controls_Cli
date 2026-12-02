@@ -1,0 +1,23 @@
+[Unit]
+Description=Singularity Control Center authorized hardware helper
+
+[Service]
+Type=dbus
+BusName=io.github.ideapadcontrolcenter.IdeapadControlCenter.Helper
+ExecStart=/usr/libexec/ideapad-control-center-helper
+User=root
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+UMask=0077
+# Sysfs access is additionally restricted to fixed discovered paths in the helper.
+# ProtectKernelTunables/PrivateDevices are omitted because they would make sysfs read-only.

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\windows-client\Singularity.Client.csproj" />
+    <Compile Include="..\windows-tui\*.cs" Exclude="..\windows-tui\Dashboard.cs;..\windows-tui\Program.cs;..\windows-tui\AssemblyInfo.cs;..\windows-tui\RefreshCoordinator.cs;..\windows-tui\TerminalAgent.cs;..\windows-tui\AgentLauncher.cs;..\windows-tui\TerminalUiEndpoint.cs;..\windows-tui\LegacyConsole.cs;..\windows-tui\Navigation.cs;..\windows-tui\ErrorText.cs" Link="%(Filename)%(Extension)" />
+    <Compile Include="..\windows\LenovoEnergy.cs;..\windows\LenovoHardware.cs;..\windows\PowerSourceRules.cs" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

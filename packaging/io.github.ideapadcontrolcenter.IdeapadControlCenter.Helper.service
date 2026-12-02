@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=io.github.ideapadcontrolcenter.IdeapadControlCenter.Helper
+Exec=/usr/libexec/ideapad-control-center-helper
+User=root
+SystemdService=ideapad-control-center-helper.service

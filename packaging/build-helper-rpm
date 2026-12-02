@@ -1,0 +1,10 @@
+#!/usr/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+root="$PWD/build/rpm"
+name=ideapad-control-center-helper-0.1.0
+mkdir -p "$root"/{SOURCES,RPMS}
+tar --transform="s,^,$name/," --exclude=__pycache__ -czf "$root/SOURCES/$name.tar.gz" \
+    LICENSE packaging ideapad_control_center
+mkdir -p "$root/tmp"
+rpmbuild -bb --define "_topdir $root" --define "_tmppath $root/tmp" packaging/ideapad-control-center-helper.spec

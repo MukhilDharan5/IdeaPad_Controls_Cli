@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="*.cs" />
+    <Compile Include="Dashboard.cs;Program.cs;AssemblyInfo.cs;RefreshCoordinator.cs;TerminalAgent.cs;AgentLauncher.cs;TerminalUiEndpoint.cs;LegacyConsole.cs" />
+    <ProjectReference Include="..\windows-client\Singularity.Client.csproj" />
+    <ProjectReference Include="..\windows-agent\Singularity.Agent.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Terminal.Gui" Version="2.5.0" />
+  </ItemGroup>
+  <Target Name="CopyAgentForDevelopment" AfterTargets="Build">
+    <ItemGroup>
+      <AgentFiles Include="$(MSBuildThisFileDirectory)..\windows-agent\bin\$(Configuration)\$(TargetFramework)\$(RuntimeIdentifier)\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(AgentFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishBackgroundAgent" AfterTargets="Publish">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)..\windows-agent\Singularity.Agent.csproj" Targets="Publish" Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=$(SelfContained);PublishDir=$(PublishDir)" />
+  </Target>
+</Project>

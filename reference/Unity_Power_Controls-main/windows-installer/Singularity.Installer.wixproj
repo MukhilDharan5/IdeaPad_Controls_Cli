@@ -1,0 +1,13 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildThisFileDirectory)..\windows-tui\publish</PublishDir>
+    <DefineConstants>PublishDir=$(PublishDir)</DefineConstants>
+  </PropertyGroup>
+  <Target Name="ValidatePublishedApplication" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(PublishDir)\Singularity.Tui.exe')" Text="Publish the TUI before building the installer: Singularity.Tui.exe is missing." />
+    <Error Condition="!Exists('$(PublishDir)\Singularity.Agent.exe')" Text="Publish the TUI and background agent before building the installer: Singularity.Agent.exe is missing." />
+    <Error Condition="!Exists('$(PublishDir)\Singularity.Core.dll') Or !Exists('$(PublishDir)\Singularity.Client.dll')" Text="The published core or client assembly is missing." />
+    <Error Condition="!Exists('$(PublishDir)\Singularity.Agent.runtimeconfig.json') Or !Exists('$(PublishDir)\Singularity.Tui.runtimeconfig.json')" Text="The published agent or TUI runtime configuration is missing." />
+  </Target>
+</Project>

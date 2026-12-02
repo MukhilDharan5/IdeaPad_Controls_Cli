@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="io.github.ideapadcontrolcenter.IdeapadControlCenter" path="/io/github/ideapadcontrolcenter/">
+    <key name="appearance" type="s"><default>'system'</default><choices><choice value="system"/><choice value="light"/><choice value="dark"/></choices><summary>Color scheme</summary></key>
+    <key name="advanced-mode" type="b"><default>false</default><summary>Show hardware information, sensors and diagnostics</summary></key>
+    <key name="refresh-interval" type="u"><default>5</default><range min="3" max="60"/><summary>Visible sensor interval in seconds</summary></key>
+    <key name="background-monitoring" type="b"><default>false</default><summary>Allow slow monitoring while minimized</summary></key>
+    <key name="monitor-cpu" type="b"><default>true</default><summary>Monitor CPU</summary></key>
+    <key name="monitor-gpu" type="b"><default>true</default><summary>Monitor active GPUs</summary></key>
+    <key name="monitor-battery" type="b"><default>true</default><summary>Monitor battery</summary></key>
+    <key name="monitor-thermal" type="b"><default>true</default><summary>Monitor thermal sensors</summary></key>
+    <key name="launch-on-login" type="b"><default>false</default><summary>Launch on login</summary></key>
+    <key name="remember-page" type="b"><default>true</default><summary>Remember the last page</summary></key>
+    <key name="last-page" type="s"><default>'performance'</default><summary>Last opened page</summary></key>
+    <key name="notifications" type="b"><default>true</default><summary>Show automation notifications</summary></key>
+    <key name="debug" type="b"><default>false</default><summary>Record extra timing events</summary></key>
+    <key name="api-enabled" type="b"><default>false</default><summary>Enable the authenticated local HTTP API</summary></key>
+    <key name="api-port" type="u"><default>8765</default><range min="1024" max="65535"/><summary>Local HTTP API port</summary></key>
+    <key name="automation-enabled" type="b"><default>false</default><summary>Run optional automation</summary></key>
+    <key name="fn-lock-modifier-override" type="b"><default>false</default><summary>Temporarily disable Fn Lock while Ctrl, Shift or Alt is held</summary></key>
+    <key name="auto-fn-lock" type="b"><default>false</default><summary>Temporarily enable Fn Lock for fullscreen media</summary></key>
+    <key name="battery-profile" type="s"><default>'power-saver'</default><choices><choice value="none"/><choice value="power-saver"/><choice value="balanced"/><choice value="performance"/></choices><summary>Profile on battery</summary></key>
+    <key name="ac-profile" type="s"><default>'balanced'</default><choices><choice value="none"/><choice value="power-saver"/><choice value="balanced"/><choice value="performance"/></choices><summary>Profile on AC</summary></key>
+    <key name="refresh-automation" type="b"><default>false</default><summary>Switch panel refresh rate on power changes</summary></key>
+    <key name="battery-refresh" type="u"><default>0</default><range min="0" max="1000"/><summary>Refresh rate on battery, zero means unchanged</summary></key>
+    <key name="ac-refresh" type="u"><default>0</default><range min="0" max="1000"/><summary>Refresh rate on AC, zero means unchanged</summary></key>
+    <key name="apply-startup" type="b"><default>false</default><summary>Apply preferences when automation starts</summary></key>
+    <key name="saved-profile" type="s"><default>''</default><summary>Last explicitly selected profile</summary></key>
+  </schema>
+</schemalist>
